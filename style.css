@@ -1,0 +1,267 @@
+/*
+ * Arquivo: styles.css
+ * Projeto: Cardápio Digital - Lanchonete Expressa
+ * Foco: Identidade Visual (Preto e Dourado), Box Model, Flexbox e Interatividade.
+*/
+
+/* 1. Reset Básico e Box Model Obrigatório */
+* {
+    /* Box Model: Essencial para calcular padding e border dentro da largura/altura */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+/* Definição de Cores e Fontes (Identidade Visual) */
+:root {
+    --cor-fundo: #f4f4f4; /* Fundo leve */
+    --cor-primaria: #1a1a1a; /* Preto Carvão (Base) */
+    --cor-destaque: #d4af37; /* Dourado / Amarelo Ouro */
+    --cor-secundaria: #ffffff; /* Branco */
+    --fonte-principal: 'Arial', sans-serif;
+    --fonte-titulo: 'Georgia', serif;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+    color: var(--cor-primaria);
+}
+
+h1, h2 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-primaria);
+}
+
+/* ================================================= */
+/* 2. CABEÇALHO (Header) - Uso de Flexbox e Identidade */
+/* ================================================= */
+
+header {
+    background-color: var(--cor-primaria);
+    padding: 20px 5%;
+    color: var(--cor-secundaria);
+    /* Flexbox: Alinha o logo e o menu lado a lado */
+    display: flex;
+    justify-content: space-between; /* Espaço entre logo e menu */
+    align-items: center; /* Centraliza verticalmente */
+    border-bottom: 4px solid var(--cor-destaque); /* Destaque elegante */
+}
+
+header h1 {
+    color: var(--cor-secundaria);
+    font-size: 2em;
+    font-weight: 700;
+}
+
+/* Estilo da Navegação */
+nav ul {
+    list-style: none;
+    /* Flexbox: Alinha os itens do menu */
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    padding: 10px 15px; /* Box Model: Padding no link */
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s; /* Interatividade */
+}
+
+/* Interatividade: Pseudo-seletor :hover no link */
+nav a:hover {
+    color: var(--cor-destaque);
+    background-color: #333;
+}
+
+/* ================================================= */
+/* 3. CONTEÚDO PRINCIPAL (Main) e Banner */
+/* ================================================= */
+
+main {
+    padding-bottom: 40px;
+}
+
+/* Estilo do Botão Genérico (Box Model) */
+.botão {
+    background-color: var(--cor-destaque);
+    color: var(--cor-primaria);
+    padding: 12px 25px; /* Box Model */
+    border-radius: 8px; /* Box Model */
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s; /* Interatividade */
+}
+
+/* Interatividade: Pseudo-seletor :hover no botão */
+.botão:hover {
+    background-color: #e5c45e; /* Dourado mais claro */
+    transform: translateY(-2px); /* Efeito sutil de levantar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Banner */
+.Banner {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.Banner img {
+    /* Remove o width="41%" do HTML e controla pelo CSS */
+    width: 100%; 
+    max-height: 400px; 
+    object-fit: cover;
+}
+
+/* Seção de Apresentação (fase) */
+.fase {
+    text-align: center;
+    padding: 40px 15%; /* Box Model: Padding lateral */
+    background-color: var(--cor-secundaria);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fase h2 {
+    font-size: 2.5em;
+    color: var(--cor-destaque);
+    margin-bottom: 20px;
+}
+
+.fase p, .fase {
+    margin-bottom: 25px;
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+
+/* Botão principal (Ver Cardápio) */
+.fase .botão {
+    margin-top: 20px;
+}
+
+/* ================================================= */
+/* 4. RODAPÉ (Footer) - Uso de Flexbox e Identidade */
+/* ================================================= */
+
+footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-secundaria);
+    padding: 30px 5%; /* Box Model */
+    /* Flexbox: Distribui as informações */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-info p {
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.redes-sociais ul {
+    list-style: none;
+    /* Flexbox: Alinha os links de rede social verticalmente */
+    display: flex; 
+    flex-direction: column;
+}
+
+.redes-sociais a {
+    color: var(--cor-secundaria);
+    text-decoration: none;
+    transition: color 0.3s; /* Interatividade */
+    padding: 3px 0;
+    display: block; /* Garante que o padding funcione */
+}
+
+/* Interatividade: Pseudo-seletor :hover nas redes sociais */
+.redes-sociais a:hover {
+    color: var(--cor-destaque);
+}
+
+/* Media Query Simples para telas menores (Melhora a visualização) */
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-info, .redes-sociais {
+        margin-bottom: 20px;
+        width: 100%;
+    }
+    
+    .redes-sociais ul {
+        align-items: center;
+    }
+}
+
+cardapio apartir aqui
+
+.produtos-grid {
+    /* FLEXBOX: Contêiner que alinha os cards */
+    display: flex; 
+    flex-wrap: wrap; /* Permite que os cards quebrem a linha */
+    gap: 30px; /* Espaçamento entre os cards */
+    justify-content: flex-start; /* Alinhamento inicial */
+}
+
+.card-produto {
+    /* Calcula a largura para 4 cards por linha, descontando o gap */
+    width: calc(25% - 22.5px); 
+    /* ... (restante dos estilos) ... */
+}
+/* ... (Seção de Cores, Reset e Header) ... */
+
+/* ESTILOS DE ORGANIZAÇÃO DOS CARDS (Horizontal) */
+.produtos-grid {
+    /* GARANTE O LAYOUT HORIZONTAL E RESPONSIVO */
+    display: flex; 
+    flex-wrap: wrap; /* Os itens quebram a linha se não couberem */
+    gap: 30px; /* Espaçamento entre os cards (horizontal e vertical) */
+    justify-content: flex-start; 
+}
+
+.card-produto {
+    /* Box Model: Define a largura para 4 colunas em telas grandes (25% menos o gap) */
+    width: calc(25% - 22.5px); 
+    
+    /* Box Model: Borda, Padding, Sombra */
+    background-color: var(--cor-secundaria);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s; /* Interatividade */
+}
+
+/* ... (Estilos da Tabela, Formulário e Footer) ... */
+
+/* MEDIA QUERIES (GARANTE QUE CONTINUE HORIZONTAL EM TELAS MENORES) */
+
+@media (max-width: 1200px) {
+    /* 3 cards por linha */
+    .card-produto {
+        width: calc(33.333% - 20px);
+    }
+}
+
+@media (max-width: 800px) {
+    /* 2 cards por linha */
+    .card-produto {
+        width: calc(50% - 15px);
+    }
+}
+
